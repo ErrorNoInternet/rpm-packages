@@ -1,5 +1,5 @@
-%global commit          b8017a4d1a53debdf0e8766628fb80357eae31e7
-%global snapdate        20260625
+%global commit          25044b7ba9880df4e443385516a7aabe8868e953
+%global snapdate        20261130
 %global latest          0.12.0
 %global alt_pkg_name    swaync-git
 
