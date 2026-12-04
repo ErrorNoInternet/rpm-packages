@@ -5,7 +5,7 @@
 %global short_name jj
 
 Name:           jujutsu
-Version:        0.47.1
+Version:        0.48.0
 Release:        %autorelease
 Summary:        An experimental version control system
 
