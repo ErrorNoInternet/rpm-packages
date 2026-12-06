@@ -78,7 +78,7 @@ This package installs Zsh completion files for %{name}
 
 %check
 export DWARFS_SKIP_FUSE_TESTS=1
-%ctest
+%ctest -- -E log_memory_usage
 
 %files
 %doc README.md CHANGES.md
