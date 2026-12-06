@@ -21,7 +21,7 @@ tar xvf %{SOURCE0}
 
 %build
 pushd CPP/7zip/Bundles/Alone2
-%make_build -f ../../cmpl_gcc.mak DISABLE_RAR_COMPRESS=1
+%make_build -f ../../cmpl_gcc.mak CFLAGS_WARN_WALL="-Wall -Wextra" DISABLE_RAR_COMPRESS=1
 
 %install
 install -Dpm755 CPP/7zip/Bundles/Alone2/b/g/7zz %{buildroot}%{_bindir}/7zz
