@@ -10,6 +10,7 @@ License:        MIT
 URL:            https://github.com/binpash/try
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
+BuildRequires:  attr
 BuildRequires:  autoconf
 BuildRequires:  gcc
 BuildRequires:  make
