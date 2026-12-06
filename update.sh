@@ -22,6 +22,7 @@ declare -A anitya_ids=(
     ["mergerfs/mergerfs.spec"]=372789
     ["par2cmdline-turbo/par2cmdline-turbo.spec"]=372791
     ["peaclock/peaclock.spec"]=375777
+    ["qtengine/qtengine.spec"]=392285
     ["quickshell/quickshell.spec"]=378649
     ["ripdrag/ripdrag.spec"]=372793
     ["rsbkb/rsbkb.spec"]=374101
