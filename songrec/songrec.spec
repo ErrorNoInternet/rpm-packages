@@ -40,25 +40,29 @@ An open-source Shazam client for Linux, written in Rust.}
 
 %prep
 %autosetup -n SongRec-%{version} -p1
+sed -i "/packaging\/xtask-mangen/d" Cargo.toml
 cargo vendor
 %cargo_prep -v vendor
 
 %build
+cd songrec
 %cargo_build %{features}
 %{cargo_license_summary %{features}}
 %{cargo_license %{features}} > LICENSE.dependencies
 %{cargo_vendor_manifest}
 
 %install
+cd songrec
 %cargo_install %{features}
 
 %if %{with check}
 %check
+cd songrec
 %cargo_test %{features}
 %endif
 
 %files
-%license LICENSE LICENSE.dependencies cargo-vendor.txt
+%license LICENSE songrec/LICENSE.dependencies songrec/cargo-vendor.txt
 %doc README.md
 %{_bindir}/songrec
 
