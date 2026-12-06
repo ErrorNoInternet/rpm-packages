@@ -22,7 +22,7 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(bash-completion)
 BuildRequires:  pkgconfig(fish)
-BuildRequires:  pkgconfig(granite-7)
+BuildRequires:  pkgconfig(gee-0.8)
 BuildRequires:  pkgconfig(gtk4-layer-shell-0)
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(libadwaita-1)
