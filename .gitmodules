@@ -2,10 +2,6 @@
 	path = btrfs-progs/upstream
 	url = https://src.fedoraproject.org/rpms/btrfs-progs
 	branch = f45
-[submodule "rsync/upstream"]
-	path = rsync/upstream
-	url = https://src.fedoraproject.org/rpms/rsync
-	branch = f42
 [submodule "kitty/upstream"]
 	path = kitty/upstream
 	url = https://src.fedoraproject.org/rpms/kitty
