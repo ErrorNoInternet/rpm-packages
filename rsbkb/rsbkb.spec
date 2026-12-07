@@ -49,6 +49,7 @@ done
 
 %if %{with check}
 %check
+export CARGO_BIN_EXE_rsbkb=%{buildroot}%{_bindir}/rsbkb
 %cargo_test
 %endif
 
