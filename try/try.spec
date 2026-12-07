@@ -39,6 +39,7 @@ This package installs Bash completion files for %{name}
 %autosetup -n %{name}-%{version} -p1
 
 %build
+export TRY_SKIP_RUNTIME_CHECKS=yes
 autoconf
 %configure
 %make_build
