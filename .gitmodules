@@ -1,7 +1,7 @@
 [submodule "btrfs-progs/upstream"]
 	path = btrfs-progs/upstream
 	url = https://src.fedoraproject.org/rpms/btrfs-progs
-	branch = f42
+	branch = f45
 [submodule "rsync/upstream"]
 	path = rsync/upstream
 	url = https://src.fedoraproject.org/rpms/rsync
@@ -9,24 +9,24 @@
 [submodule "kitty/upstream"]
 	path = kitty/upstream
 	url = https://src.fedoraproject.org/rpms/kitty
-	branch = f42
+	branch = f45
 [submodule "btop/upstream"]
 	path = btop/upstream
 	url = https://src.fedoraproject.org/rpms/btop
-	branch = f42
+	branch = f45
 [submodule "coreutils/upstream"]
 	path = coreutils/upstream
 	url = https://src.fedoraproject.org/rpms/coreutils
-	branch = f42
+	branch = f45
 [submodule "fcitx5/upstream"]
 	path = fcitx5/upstream
 	url = https://src.fedoraproject.org/rpms/fcitx5
-	branch = f42
+	branch = f45
 [submodule "elinks/upstream"]
 	path = elinks/upstream
 	url = https://src.fedoraproject.org/rpms/elinks
-	branch = f42
+	branch = f45
 [submodule "rofimoji/upstream"]
 	path = rofimoji/upstream
 	url = https://src.fedoraproject.org/rpms/rofimoji
-	branch = f42
+	branch = f45
