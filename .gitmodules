@@ -10,10 +10,6 @@
 	path = kitty/upstream
 	url = https://src.fedoraproject.org/rpms/kitty
 	branch = f42
-[submodule "neovim/upstream"]
-	path = neovim/upstream
-	url = https://src.fedoraproject.org/rpms/neovim
-	branch = f42
 [submodule "btop/upstream"]
 	path = btop/upstream
 	url = https://src.fedoraproject.org/rpms/btop
