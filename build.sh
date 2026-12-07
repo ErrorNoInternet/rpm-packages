@@ -18,7 +18,7 @@ done
 
 if $should_patch; then
     git config --global --add safe.directory "$PWD"
-    git checkout f42
+    git checkout "$(git config -f ../../.gitmodules "submodule.$(basename "$(dirname "$PWD")")/upstream.branch")"
 
     patch -p1 <../downstream.diff || {
         echo "downstream diff failed to apply"
