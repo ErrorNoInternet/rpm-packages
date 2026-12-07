@@ -6,10 +6,6 @@
 	path = rsync/upstream
 	url = https://src.fedoraproject.org/rpms/rsync
 	branch = f42
-[submodule "rust-eza/upstream"]
-	path = rust-eza/upstream
-	url = https://src.fedoraproject.org/rpms/rust-eza
-	branch = f42
 [submodule "kitty/upstream"]
 	path = kitty/upstream
 	url = https://src.fedoraproject.org/rpms/kitty
