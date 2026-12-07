@@ -83,6 +83,7 @@ install -Dpm644 completions/_wallust %{buildroot}%{zsh_completions_dir}/_wallust
 
 %if %{with check}
 %check
+export CARGO_PROFILE_RPM_LTO=false
 %cargo_test
 %endif
 
