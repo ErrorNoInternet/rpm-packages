@@ -33,7 +33,6 @@ declare -A anitya_ids=(
     ["vesktop/vesktop.spec"]=372800
     ["walker/walker.spec"]=372963
     ["wallust/wallust.spec"]=372803
-    ["wl-restart/wl-restart.spec"]=373511
     ["wl-screenrec/wl-screenrec.spec"]=373536
     ["yazi/yazi.spec"]=370571
 )
