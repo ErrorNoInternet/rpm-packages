@@ -3,7 +3,7 @@
 
 # https://github.com/mr-karan/doggo
 %global goipath         github.com/mr-karan/doggo
-Version:                1.5.0
+Version:                1.4.2
 
 %gometa -L -f
 
