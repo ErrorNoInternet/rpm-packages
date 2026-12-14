@@ -5,7 +5,7 @@
 %global crate libvips
 
 Name:           rust-libvips
-Version:        1.7.0
+Version:        2.3.0
 Release:        %autorelease
 Summary:        Safe bindings for libvips
 

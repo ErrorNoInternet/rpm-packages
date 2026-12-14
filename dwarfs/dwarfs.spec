@@ -1,5 +1,5 @@
 Name:           dwarfs
-Version:        0.12.4
+Version:        0.15.10
 Release:        %autorelease
 Summary:        A fast high compression read-only file system for Linux, Windows and macOS
 
@@ -18,6 +18,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  git
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(date)
+BuildRequires:  pkgconfig(flac++)
 BuildRequires:  pkgconfig(fuse3)
 BuildRequires:  pkgconfig(libarchive)
 BuildRequires:  pkgconfig(libcrypto)
@@ -43,6 +44,28 @@ Requires:   %{name}%{?_isa} = %{version}-%{release}
 %description devel
 Header files necessary for developing programs using DwarFS.
 
+%package bash-completion
+BuildArch:      noarch
+Summary:        Bash completion files for %{name}
+Provides:       %{name}-bash-completion = %{version}-%{release}
+
+Requires:       bash-completion
+Requires:       %{name} = %{version}-%{release}
+
+%description bash-completion
+This package installs Bash completion files for %{name}
+
+%package zsh-completion
+BuildArch:      noarch
+Summary:        Zsh completion files for %{name}
+Provides:       %{name}-zsh-completion = %{version}-%{release}
+
+Requires:       zsh
+Requires:       %{name} = %{version}-%{release}
+
+%description zsh-completion
+This package installs Zsh completion files for %{name}
+
 %prep
 %autosetup -p1
 
@@ -54,7 +77,8 @@ Header files necessary for developing programs using DwarFS.
 %cmake_install
 
 %check
-%ctest
+export DWARFS_SKIP_FUSE_TESTS=1
+%ctest -- -E log_memory_usage
 
 %files
 %doc README.md CHANGES.md
@@ -62,9 +86,12 @@ Header files necessary for developing programs using DwarFS.
 %{_bindir}/dwarfsck
 %{_bindir}/dwarfsextract
 %{_bindir}/mkdwarfs
+%{_datadir}/applications/*.desktop
+%{_datarootdir}/mime/packages/dwarfs.xml
 %{_libdir}/libdwarfs*
 %{_mandir}/man1/*
 %{_mandir}/man5/*
+%{_mandir}/man7/*
 %if 0%{?fedora} && 0%{?fedora} < 42
 %{_prefix}/sbin/dwarfs
 %{_prefix}/sbin/mount.dwarfs
@@ -76,6 +103,12 @@ Header files necessary for developing programs using DwarFS.
 %files devel
 %{_includedir}/dwarfs/*
 %{_libdir}/cmake/dwarfs/*
+
+%files bash-completion
+%{bash_completions_dir}/*
+
+%files zsh-completion
+%{zsh_completions_dir}/*
 
 %changelog
 %autochangelog

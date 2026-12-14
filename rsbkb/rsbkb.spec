@@ -5,7 +5,7 @@
 %global cargo_install_lib 0
 
 Name:           rsbkb
-Version:        1.8.1
+Version:        1.9
 Release:        %autorelease
 Summary:        CLI tools to encode/decode things
 
@@ -49,6 +49,7 @@ done
 
 %if %{with check}
 %check
+export CARGO_BIN_EXE_rsbkb=%{buildroot}%{_bindir}/rsbkb
 %cargo_test
 %endif
 

@@ -1,6 +1,6 @@
 # rpm-packages
 
-A repository for all the RPM .spec files that I maintain (primarily on Fedora COPR).
+A repository for all the RPM .spec files that I maintain (primarily on [Fedora COPR](https://copr.fedorainfracloud.org/coprs/errornointernet/packages/)).
 
 Most packages are automatically updated by a [script](/update.sh) that fetches the latest versions from [Anitya](https://release-monitoring.org/) and the GitHub API every 12 hours.
 

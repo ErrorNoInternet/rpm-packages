@@ -1,5 +1,5 @@
 %global goipath         github.com/schollz/croc
-Version:                10.2.2
+Version:                11.7.2
 
 %gometa -L -f
 

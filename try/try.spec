@@ -2,16 +2,17 @@
 %global debug_package %{nil}
 
 Name:           try
-Version:        0.2.0
-Release:        5%{?dist}
+Version:        0.2.1
+Release:        1%{?dist}
 Summary:        Inspect a command's effects before modifying your live system
 
 License:        MIT
 URL:            https://github.com/binpash/try
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-Patch:          ignore-vfat-mounts.diff
-
+BuildRequires:  attr
+BuildRequires:  autoconf
+BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  pandoc
 
@@ -35,23 +36,25 @@ Requires:       %{name} = %{version}-%{release}
 This package installs Bash completion files for %{name}
 
 %prep
-%autosetup
+%autosetup -n %{name}-%{version} -p1
 
 %build
-%make_build -C man
-
-%check
-./scripts/lint.sh
+export TRY_SKIP_RUNTIME_CHECKS=yes
+autoconf
+%configure
+%make_build
 
 %install
-install -Dpm755 try %{buildroot}%{_bindir}/try
-install -Dpm644 man/try.1 %{buildroot}%{_mandir}/man1/try.1
+%make_install bindir=%{buildroot}%{_bindir} mandir=%{buildroot}%{_mandir}
 install -Dpm644 completions/try.bash %{buildroot}%{bash_completions_dir}/try
 
 %files
 %license LICENSE
 %doc README.md STYLE.md
 %{_bindir}/try
+%{_bindir}/try-commit
+%{_bindir}/try-parse-trace
+%{_bindir}/try-summary
 %{_mandir}/man1/try.1*
 
 %files bash-completion

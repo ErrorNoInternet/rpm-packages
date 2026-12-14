@@ -6,13 +6,13 @@
 %global cargo_install_lib 0
 
 Name:           iamb
-Version:        0.0.10
+Version:        0.13.1
 Release:        %autorelease
 Summary:        Matrix chat client that uses Vim keybindings
 License:        Apache-2.0
 
 URL:            https://github.com/ulyssa/iamb
-Source:         %{url}/archive/refs/tags/v%{version}.tar.gz
+Source:         %{url}/archive/refs/tags/v%(v=%{version}; echo ${v//\~/-}).tar.gz
 
 BuildRequires:  cargo-rpm-macros >= 26
 
@@ -22,7 +22,7 @@ A Matrix chat client that uses Vim keybindings.}
 %description %{_description}
 
 %prep
-%autosetup -n %{crate}-%{version} -p1
+%autosetup -n %{crate}-%(v=%{version}; echo ${v//\~/-}) -p1
 cargo vendor
 %cargo_prep -v vendor
 

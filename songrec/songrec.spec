@@ -7,7 +7,7 @@
 %global features -n -f ffmpeg,pulse,mpris
 
 Name:           songrec
-Version:        0.4.3
+Version:        0.8.4
 Release:        %autorelease
 Summary:        Open-source Shazam client for Linux, written in Rust
 
@@ -16,9 +16,9 @@ License:        (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 WITH LLVM-exception OR A
 
 URL:            https://github.com/marin-m/SongRec
 Source:         %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Patch:          songrec-improvements.diff
 
 BuildRequires:  cargo-rpm-macros >= 26
+BuildRequires:  clang
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  pkgconfig(atk)
 BuildRequires:  pkgconfig(cairo)
@@ -27,6 +27,8 @@ BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(gdk-3.0)
 BuildRequires:  pkgconfig(gdk-pixbuf-2.0)
 BuildRequires:  pkgconfig(glib-2.0)
+BuildRequires:  pkgconfig(libpipewire-0.3)
+BuildRequires:  pkgconfig(libsoup-3.0)
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(pango)
 BuildRequires:  pulseaudio-libs
@@ -38,25 +40,29 @@ An open-source Shazam client for Linux, written in Rust.}
 
 %prep
 %autosetup -n SongRec-%{version} -p1
+sed -i "/packaging\/xtask-mangen/d" Cargo.toml
 cargo vendor
 %cargo_prep -v vendor
 
 %build
+cd songrec
 %cargo_build %{features}
 %{cargo_license_summary %{features}}
 %{cargo_license %{features}} > LICENSE.dependencies
 %{cargo_vendor_manifest}
 
 %install
+cd songrec
 %cargo_install %{features}
 
 %if %{with check}
 %check
+cd songrec
 %cargo_test %{features}
 %endif
 
 %files
-%license LICENSE LICENSE.dependencies cargo-vendor.txt
+%license LICENSE songrec/LICENSE.dependencies songrec/cargo-vendor.txt
 %doc README.md
 %{_bindir}/songrec
 

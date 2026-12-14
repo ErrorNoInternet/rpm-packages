@@ -1,5 +1,5 @@
 Name:           par2cmdline-turbo
-Version:        1.3.0
+Version:        1.5.0
 Release:        %autorelease
 Summary:        Speed focused par2cmdline fork
 
@@ -16,7 +16,7 @@ routines with ParPar’s processing backend, improving par2cmdline’s
 performance on x86/ARM platforms.
 
 %prep
-%autosetup -p1
+%autosetup
 
 %build
 ./automake.sh
@@ -38,7 +38,7 @@ performance on x86/ARM platforms.
 %{_bindir}/par2create
 %{_bindir}/par2repair
 %{_bindir}/par2verify
-%{_mandir}/man1/par2.1*
+%{_mandir}/man1/par2*
 
 %changelog
 %autochangelog

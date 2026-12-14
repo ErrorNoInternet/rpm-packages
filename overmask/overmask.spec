@@ -1,7 +1,7 @@
 %bcond_without check
 
-%global commit 5dbc8770e3c5ee0ca04c4975e391d2fd5d973aab
-%global snapdate 20250505
+%global commit 78a10481d25b0e94ff07d74144faa7b32db08026
+%global snapdate 20261201
 
 %global cargo_install_lib 0
 

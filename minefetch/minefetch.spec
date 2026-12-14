@@ -2,8 +2,8 @@
 %bcond check 1
 
 %global cargo_install_lib   0
-%global commit              083f15c1b1596d141dec6cc492d6ab5df5eab411
-%global snapdate            20250415
+%global commit              63cd2e07c195781054659ba44d9e1a6593ba2525
+%global snapdate            20261201
 
 Name:           minefetch
 Version:        0^%{snapdate}g%(c=%{commit}; echo ${c:0:7})
@@ -16,7 +16,11 @@ SourceLicense:  LGPL-3.0-or-later
 URL:            https://github.com/ErrorNoInternet/minefetch
 Source:         %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 
+BuildRequires:  autoconf
+BuildRequires:  automake
 BuildRequires:  cargo-rpm-macros >= 26
+BuildRequires:  gcc-c++
+BuildRequires:  libtool
 
 %global _description %{expand:
 %{summary}.}

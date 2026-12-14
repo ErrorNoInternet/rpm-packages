@@ -1,7 +1,7 @@
 %global alt_pkg_name swaync
 
 Name:           SwayNotificationCenter
-Version:        0.11.0
+Version:        0.12.7
 Release:        %autorelease
 Summary:        Notification daemon with GTK GUI
 
@@ -13,24 +13,23 @@ Provides:       desktop-notification-daemon
 Provides:       sway-notification-center = %{version}-%{release}
 Provides:       %{alt_pkg_name} = %{version}-%{release}
 
-BuildRequires:  meson >= 0.51.0
-BuildRequires:  vala >= 0.56
-BuildRequires:  scdoc
-BuildRequires:  pkgconfig(gtk+-3.0) >= 3.22
-BuildRequires:  pkgconfig(gtk-layer-shell-0) >= 0.1
-BuildRequires:  pkgconfig(json-glib-1.0) >= 1.0
-BuildRequires:  pkgconfig(libhandy-1) >= 1.4.0
-BuildRequires:  pkgconfig(glib-2.0) >= 2.50
-BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 1.68
-BuildRequires:  pkgconfig(gee-0.8) >= 0.20
+BuildRequires:  blueprint-compiler
+BuildRequires:  cmake
+BuildRequires:  meson
+BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(bash-completion)
 BuildRequires:  pkgconfig(fish)
+BuildRequires:  pkgconfig(gee-0.8)
+BuildRequires:  pkgconfig(gtk4-layer-shell-0)
+BuildRequires:  pkgconfig(json-glib-1.0)
+BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  pkgconfig(libpulse)
-BuildRequires:  pkgconfig(granite)
-BuildRequires:  systemd-devel
-BuildRequires:  systemd
+BuildRequires:  pkgconfig(libsystemd)
+BuildRequires:  pkgconfig(wayland-scanner)
 BuildRequires:  sassc
-BuildRequires:  granite-devel
+BuildRequires:  scdoc
+BuildRequires:  systemd
+BuildRequires:  vala
 
 Requires:       gvfs
 Requires:       libnotify
@@ -98,6 +97,7 @@ This package installs Fish completion files for %{name}
 %config(noreplace) %{_sysconfdir}/xdg/swaync/config.json
 %config(noreplace) %{_sysconfdir}/xdg/swaync/style.css
 %{_userunitdir}/swaync.service
+%{_datadir}/dbus-1/services/org.erikreider.swaync.cc.service
 %{_datadir}/dbus-1/services/org.erikreider.swaync.service
 %{_datadir}/glib-2.0/schemas/org.erikreider.swaync.gschema.xml
 %{_mandir}/man1/swaync-client.1*

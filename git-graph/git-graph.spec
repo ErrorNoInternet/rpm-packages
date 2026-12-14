@@ -5,14 +5,14 @@
 %global cargo_install_lib 0
 
 Name:           git-graph
-Version:        0.6.0
+Version:        0.9.1
 Release:        %autorelease
 Summary:        Command line tool to show clear git graphs arranged for your branching model
 
 License:        MIT
 
 URL:            https://github.com/mlange-42/git-graph
-Source:         %{url}/archive/refs/tags/%{version}.tar.gz
+Source:         %{url}/archive/refs/tags/v%{version}.tar.gz
 
 BuildRequires:  cargo-rpm-macros >= 26
 

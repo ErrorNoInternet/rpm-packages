@@ -1,5 +1,5 @@
-%global commit          351896f51409423aeaa93f6d1fed98614035751f
-%global snapdate        20250521
+%global commit          9ad10760aa390cb764deb3de9fff196a8216a205
+%global snapdate        20261203
 %global latest          0.2.0
 
 %global debug_package   %{nil}
@@ -64,6 +64,7 @@ install -Dpm644 completions/try.bash %{buildroot}%{bash_completions_dir}/try
 %doc README.md STYLE.md
 %{_bindir}/try
 %{_bindir}/try-commit
+%{_bindir}/try-parse-trace
 %{_bindir}/try-summary
 %{_mandir}/man1/try.1*
 

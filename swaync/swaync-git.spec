@@ -1,6 +1,6 @@
-%global commit          f55b433e05bf2f7d9772b86a9f613571efc3ae34
-%global snapdate        20250413
-%global latest          0.11.0
+%global commit          25044b7ba9880df4e443385516a7aabe8868e953
+%global snapdate        20261130
+%global latest          0.12.0
 %global alt_pkg_name    swaync-git
 
 Name:           SwayNotificationCenter-git
@@ -22,7 +22,7 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(bash-completion)
 BuildRequires:  pkgconfig(fish)
-BuildRequires:  pkgconfig(granite-7)
+BuildRequires:  pkgconfig(gee-0.8)
 BuildRequires:  pkgconfig(gtk4-layer-shell-0)
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(libadwaita-1)
@@ -101,6 +101,7 @@ This package installs Zsh completion files for %{name}
 %config(noreplace) %{_sysconfdir}/xdg/swaync/config.json
 %config(noreplace) %{_sysconfdir}/xdg/swaync/style.css
 %{_userunitdir}/swaync.service
+%{_datadir}/dbus-1/services/org.erikreider.swaync.cc.service
 %{_datadir}/dbus-1/services/org.erikreider.swaync.service
 %{_datadir}/glib-2.0/schemas/org.erikreider.swaync.gschema.xml
 %{_mandir}/man1/swaync-client.1*
