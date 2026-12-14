@@ -5,7 +5,7 @@
 %global cargo_install_lib 0
 
 Name:           du-dust
-Version:        1.2.2
+Version:        1.2.8
 Release:        %autorelease
 Summary:        More intuitive version of du
 
