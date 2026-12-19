@@ -1,5 +1,5 @@
-%global commit          d0caa282cbd67265fb26dbeb0ff43fcac7eebcd3
-%global snapdate        20261215
+%global commit          6ad84f67a5291daabb7164342c8e4ec27bcc96fc
+%global snapdate        20261218
 %global latest          0.2.0
 
 %global debug_package   %{nil}
