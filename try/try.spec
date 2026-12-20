@@ -45,8 +45,7 @@ autoconf
 %make_build
 
 %install
-%make_install bindir=%{buildroot}%{_bindir} mandir=%{buildroot}%{_mandir}
-install -Dpm644 completions/try.bash %{buildroot}%{bash_completions_dir}/try
+%make_install
 
 %files
 %license LICENSE
