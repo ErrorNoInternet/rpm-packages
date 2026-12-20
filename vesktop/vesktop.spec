@@ -22,6 +22,7 @@ you better performance and improve Linux support.
 
 %prep
 %autosetup -n Vesktop-%{version} -p1
+sed -i '/"packageManager":/d; /"engines": {/,/},/d' package.json
 
 %build
 export COREPACK_ENABLE_STRICT=0
