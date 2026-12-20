@@ -35,6 +35,7 @@ Source:         %{gosource}
 
 %prep
 %goprep -A
+rm -rf examples
 %autopatch -p1
 
 %if %{without bootstrap}
