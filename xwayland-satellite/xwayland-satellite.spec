@@ -1,5 +1,5 @@
-%global commit      024fb12d91dea0910ab86b8b587e8f61be99231d
-%global snapdate    20261219
+%global commit      fbeec711ad2cbd04f926c54ebd9e2c03fc5d1f8a
+%global snapdate    20261228
 
 Name:               xwayland-satellite
 Version:            0^%{snapdate}g%(c=%{commit}; echo ${c:0:7})
