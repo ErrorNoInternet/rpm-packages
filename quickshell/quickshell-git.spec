@@ -1,12 +1,11 @@
 %bcond_with         asan
 
 %global commit      9b0f339b19057f4731bf3b48293307d7ef241671
-%global commits     879
-%global snapdate    20261022
+%global snapdate    20261022064802
 %global tag         0.3.2
 
 Name:               quickshell-git
-Version:            %{tag}^%{commits}.git%(c=%{commit}; echo ${c:0:7})
+Version:            %{tag}^%{snapdate}g%(c=%{commit}; echo ${c:0:7})
 Release:            1%{?dist}
 Summary:            Flexible QtQuick based desktop shell toolkit
 
