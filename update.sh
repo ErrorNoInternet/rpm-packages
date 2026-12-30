@@ -171,7 +171,7 @@ for file in "${!git_forges[@]}"; do
             latest_commits=${latest_commits:-1}
         fi
 
-        if ! latest_snapdate=$(date +"%Y%m%d" -d"$(echo "$api_response_stdout" | jq -r ".[0].commit.committer.date")") ||
+        if ! latest_snapdate=$(date -u +"%Y%m%d%H%M%S" -d"$(echo "$api_response_stdout" | jq -r ".[0].commit.committer.date")") ||
             [[ -z "$latest_snapdate" ]]; then
             echo -e "couldn't parse commit date for $name! api response: $api_response_stderr $api_response_stdout"
             continue

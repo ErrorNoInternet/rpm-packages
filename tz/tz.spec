@@ -14,7 +14,7 @@
 %global goipath         github.com/oz/tz
 
 %global snapdate        20250214
-%global date            %{snapdate}
+%global date            %(c=%{snapdate}; echo ${c:0:8})
 %global commit          7dc9ad0b251e128b85c84ca5ccb96b4e4a4a3bd4
 
 %gometa -f
