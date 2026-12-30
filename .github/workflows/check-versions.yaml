@@ -1,0 +1,31 @@
+name: Check versions
+on:
+    pull_request:
+    push:
+        branches:
+            - main
+permissions:
+    contents: read
+
+jobs:
+    check-versions:
+        name: Check spec versions
+        runs-on: ubuntu-22.04
+
+        steps:
+            - name: Clone repository
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            - name: Check versions do not decrease
+              run: |
+                  if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+                      base="${{ github.event.pull_request.base.sha }}"
+                  else
+                      base="${{ github.event.before }}"
+                  fi
+                  if [[ "$base" == "0000000000000000000000000000000000000000" ]] || [[ -z "$base" ]]; then
+                      base="HEAD^"
+                  fi
+                  python3 .github/scripts/check_versions.py "$base" HEAD
