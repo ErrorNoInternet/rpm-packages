@@ -2,8 +2,8 @@
 %bcond check 1
 
 %global cargo_install_lib   0
-%global commit              63cd2e07c195781054659ba44d9e1a6593ba2525
-%global snapdate            20261201
+%global commit              4d714d80b363030128c26cb71e733942ae6675df
+%global snapdate            20270102002011
 
 Name:           minefetch
 Version:        0^%{snapdate}g%(c=%{commit}; echo ${c:0:7})
